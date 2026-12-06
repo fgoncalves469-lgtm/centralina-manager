@@ -34,6 +34,7 @@ export type Database = {
           vin: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string
           color?: string | null
@@ -78,21 +79,22 @@ export type Database = {
         Row: {
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           file_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
-          details: Json
+          details: NonNullable<Json>
           file_id: string
           id?: string
         }
         Update: {
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           file_id?: string
           id?: string
         }
@@ -120,6 +122,7 @@ export type Database = {
           uploaded_by: string
           uploaded_by_email: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_id: string
@@ -162,6 +165,7 @@ export type Database = {
           job_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           job_id: string
@@ -197,6 +201,7 @@ export type Database = {
           uploaded_by: string
           uploaded_by_email: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -239,15 +244,16 @@ export type Database = {
         Row: {
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           event: string
           id: string
           job_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event: string
           id?: string
           job_id: string
@@ -255,7 +261,7 @@ export type Database = {
         Update: {
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event?: string
           id?: string
           job_id?: string
@@ -281,6 +287,7 @@ export type Database = {
           report_released: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_steps?: string[]
           final_report?: string | null
@@ -318,6 +325,7 @@ export type Database = {
           released: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           job_id: string
@@ -366,6 +374,7 @@ export type Database = {
           validated_file_id: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string
           car_id?: string | null
@@ -439,6 +448,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -461,6 +471,7 @@ export type Database = {
           recorded_at: string
           results: string
         }
+        ComputedFields: never
         Insert: {
           conditions?: string
           created_by?: string
@@ -495,6 +506,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -519,6 +531,7 @@ export type Database = {
           model: string
           power_hp: number | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           created_at?: string
