@@ -9,9 +9,9 @@ import { myRoleQuery, ROLES, teamQuery, type Role } from "@/lib/jobs";
 export const Route = createFileRoute("/_authenticated/utilizadores")({
   head: () => ({
     meta: [
-      { title: "Users — Remap Garage" },
+      { title: "Users — Apex Bleu" },
       { name: "description", content: "Manage team members and their permissions." },
-      { property: "og:title", content: "Users — Remap Garage" },
+      { property: "og:title", content: "Users — Apex Bleu" },
       { property: "og:description", content: "Manage team members and their permissions." },
     ],
   }),

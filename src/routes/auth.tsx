@@ -10,9 +10,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Remap Garage" },
+      { title: "Sign in — Apex Bleu" },
       { name: "description", content: "Sign in to manage your ECU tuning jobs." },
-      { property: "og:title", content: "Sign in — Remap Garage" },
+      { property: "og:title", content: "Sign in — Apex Bleu" },
       { property: "og:description", content: "Sign in to manage your ECU tuning jobs." },
     ],
   }),

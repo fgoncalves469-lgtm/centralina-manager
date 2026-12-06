@@ -11,9 +11,9 @@ import { saveVehiclePhoto } from '@/lib/photos.functions';
 export const Route = createFileRoute("/_authenticated/garage/novo")({
   head: () => ({
     meta: [
-      { title: "Add car — Remap Garage" },
+      { title: "Add car — Apex Bleu" },
       { name: "description", content: "Add a car to your garage." },
-      { property: "og:title", content: "Add car — Remap Garage" },
+      { property: "og:title", content: "Add car — Apex Bleu" },
       { property: "og:description", content: "Add a car to your garage." },
     ],
   }),

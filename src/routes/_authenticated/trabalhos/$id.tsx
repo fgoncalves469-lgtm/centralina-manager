@@ -20,9 +20,9 @@ import { assigneesQuery, canEditJob, gainPercent, jobFilesQuery, jobQuery, myRol
 export const Route = createFileRoute("/_authenticated/trabalhos/$id")({
   head: () => ({
     meta: [
-      { title: "Job — Remap Garage" },
+      { title: "Job — Apex Bleu" },
       { name: "description", content: "ECU tuning job: files, versions, notes and logs." },
-      { property: "og:title", content: "Job — Remap Garage" },
+      { property: "og:title", content: "Job — Apex Bleu" },
       { property: "og:description", content: "ECU tuning job: files, versions, notes and logs." },
     ],
   }),
@@ -85,9 +85,9 @@ function JobDetail() {
       if(files.some(f=>f.kind==='original') || job?.validated_file_id)throw new Error('Protected files prevent deletion');
       const { data: logs } = await supabase.from("file_logs").select("path").in("file_id", files.map((f) => f.id));
       const paths = [...files.map((f) => f.path), ...(logs ?? []).map((l) => l.path)];
-      if (paths.length) await supabase.storage.from("ecu-files").remove(paths);
       const { error } = await supabase.from("jobs").delete().eq("id", id);
       if (error) throw error;
+      if (paths.length) await supabase.storage.from("ecu-files").remove(paths);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["jobs"] });

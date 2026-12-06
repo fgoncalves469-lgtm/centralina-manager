@@ -8,9 +8,9 @@ import { VehiclePhoto } from '@/components/VehiclePhoto';
 export const Route = createFileRoute("/_authenticated/garage/")({
   head: () => ({
     meta: [
-      { title: "My Garage — Remap Garage" },
+      { title: "My Garage — Apex Bleu" },
       { name: "description", content: "Your cars and their tuning history." },
-      { property: "og:title", content: "My Garage — Remap Garage" },
+      { property: "og:title", content: "My Garage — Apex Bleu" },
       { property: "og:description", content: "Your cars and their tuning history." },
     ],
   }),

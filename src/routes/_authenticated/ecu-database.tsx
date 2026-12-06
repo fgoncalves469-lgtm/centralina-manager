@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { matchesVehicle, myRoleQuery, parseEcus, vehiclesQuery, type Vehicle } from "@/lib/jobs";
 
-const TITLE = "PSA ECU Database — Remap Garage";
+const TITLE = "PSA ECU Database — Apex Bleu";
 const DESC = "Peugeot and Citroën engines with engine codes, displacement, power and ECUs.";
 
 export const Route = createFileRoute("/_authenticated/ecu-database")({

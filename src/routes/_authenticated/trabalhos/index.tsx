@@ -10,9 +10,9 @@ import { gainPercent, jobsQuery, myRoleQuery, STATUSES, type Status } from "@/li
 export const Route = createFileRoute("/_authenticated/trabalhos/")({
   head: () => ({
     meta: [
-      { title: "Jobs — Remap Garage" },
+      { title: "Jobs — Apex Bleu" },
       { name: "description", content: "All ECU tuning jobs." },
-      { property: "og:title", content: "Jobs — Remap Garage" },
+      { property: "og:title", content: "Jobs — Apex Bleu" },
       { property: "og:description", content: "All ECU tuning jobs." },
     ],
   }),

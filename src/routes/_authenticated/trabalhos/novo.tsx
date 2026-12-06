@@ -10,9 +10,9 @@ import { carQuery, myRoleQuery, type JobInsert } from "@/lib/jobs";
 export const Route = createFileRoute("/_authenticated/trabalhos/novo")({
   head: () => ({
     meta: [
-      { title: "New job — Remap Garage" },
+      { title: "New job — Apex Bleu" },
       { name: "description", content: "Add a new ECU tuning job." },
-      { property: "og:title", content: "New job — Remap Garage" },
+      { property: "og:title", content: "New job — Apex Bleu" },
       { property: "og:description", content: "Add a new ECU tuning job." },
     ],
   }),

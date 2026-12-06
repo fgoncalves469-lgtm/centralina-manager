@@ -27,9 +27,9 @@ import {
 export const Route = createFileRoute("/_authenticated/garage/$id")({
   head: () => ({
     meta: [
-      { title: "Car — Remap Garage" },
+      { title: "Car — Apex Bleu" },
       { name: "description", content: "Car details and tuning history." },
-      { property: "og:title", content: "Car — Remap Garage" },
+      { property: "og:title", content: "Car — Apex Bleu" },
       { property: "og:description", content: "Car details and tuning history." },
     ],
   }),
