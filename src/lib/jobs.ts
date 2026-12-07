@@ -178,9 +178,10 @@ export function canEditCar(role: Role | null | undefined, userId: string, car: P
 }
 
 /** Top navigation tabs. Add new sections here; `roles` limits who sees each one. */
-export const NAV_TABS: { to: "/trabalhos" | "/garage" | "/ecu-database" | "/utilizadores"; label: string; roles: Role[] }[] = [
+export const NAV_TABS: { to: "/trabalhos" | "/garage" | "/parts" | "/ecu-database" | "/utilizadores"; label: string; roles: Role[] }[] = [
   { to: "/trabalhos", label: "Jobs", roles: ["admin"] },
   { to: "/garage", label: "My Garage", roles: ["admin", "contributor", "viewer"] },
+  { to: "/parts", label: "Parts", roles: ["admin"] },
   { to: "/ecu-database", label: "ECU Database", roles: ["admin"] },
   { to: "/utilizadores", label: "Users", roles: ["admin"] },
 ];

@@ -442,6 +442,80 @@ export type Database = {
           },
         ]
       }
+      part_movements: {
+        Row: {
+          created_at: string
+          id: string
+          note: string | null
+          part_id: string | null
+          part_name: string
+          quantity: number
+          stock_after: number
+          type: string
+          user_email: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          note?: string | null
+          part_id?: string | null
+          part_name: string
+          quantity: number
+          stock_after: number
+          type: string
+          user_email?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string | null
+          part_id?: string | null
+          part_name?: string
+          quantity?: number
+          stock_after?: number
+          type?: string
+          user_email?: string | null
+        }
+        Relationships: []
+      }
+      parts: {
+        Row: {
+          category: string | null
+          created_at: string
+          id: string
+          last_movement_at: string | null
+          location: string | null
+          model: string | null
+          name: string
+          notes: string | null
+          quantity: number
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          last_movement_at?: string | null
+          location?: string | null
+          model?: string | null
+          name: string
+          notes?: string | null
+          quantity?: number
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          last_movement_at?: string | null
+          location?: string | null
+          model?: string | null
+          name?: string
+          notes?: string | null
+          quantity?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -583,6 +657,15 @@ export type Database = {
       }
       is_editor: { Args: { _user_id: string }; Returns: boolean }
       owns_job: { Args: { _job_id: string }; Returns: boolean }
+      register_part_movement: {
+        Args: {
+          _note: string
+          _part_id: string
+          _quantity: number
+          _type: string
+        }
+        Returns: number
+      }
     }
     Enums: {
       app_role: "admin" | "contributor" | "viewer"
