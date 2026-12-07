@@ -5,4 +5,5 @@
 - [ ] Add administrator-controlled public progress, real steps, messages/requests, private history and released reports.
 - [ ] Extend existing technical workflow with mechanical setup, objectives, validated versions, test sessions and SHA-256 metadata; protect originals.
 - [ ] Apply Apex Bleu identity and simplify client views; preserve English UI.
-- [ ] Verify Admin and Client workflows, direct API/URL restrictions, tests and mobile/desktop views.
+- [ ] Verify Admin and Client workflows, direct API/URL restrictions, tests and mobile/desktop views.- [ ] Parts tab (admin-only stock, movements, PDF label) — waiting for user go-ahead.
+- [ ] Settings menu to manage integrations later.
