@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { myRoleQuery } from "@/lib/jobs";
+import { stockAfter } from "@/lib/parts";
 
 type Part = Tables<"parts">;
 type MoveType = "in" | "out" | "adjust";
@@ -84,7 +85,7 @@ function PartsPage() {
   async function remove(p: Part) {
     if (!confirm(`Delete "${p.name}"? The movement history is kept.`)) return;
     const { error } = await supabase.from("parts").delete().eq("id", p.id);
-    if (error) return toast.error("Could not delete the part.");
+    if (error) { toast.error("Could not delete the part."); return; }
     toast.success("Part deleted");
     refresh();
   }
@@ -156,9 +157,9 @@ function PartDialog({ part, parts, onClose, onSaved }: { part: Part | null; part
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!f.name.trim()) return toast.error("Name is required");
+    if (!f.name.trim()) { toast.error("Name is required"); return; }
     const qty = Number(f.quantity);
-    if (!part && (!Number.isInteger(qty) || qty < 0)) return toast.error("Quantity must be a whole number, 0 or more");
+    if (!part && (!Number.isInteger(qty) || qty < 0)) { toast.error("Quantity must be a whole number, 0 or more"); return; }
     setBusy(true);
     const fields = {
       name: f.name.trim(), model: f.model.trim() || null, category: f.category.trim() || null,
@@ -170,12 +171,12 @@ function PartDialog({ part, parts, onClose, onSaved }: { part: Part | null; part
     } else {
       const res = await supabase.from("parts").insert(fields).select("id").single();
       error = res.error;
-      if (!error && qty > 0) {
+      if (!error && res.data && qty > 0) {
         ({ error } = await supabase.rpc("register_part_movement", { _part_id: res.data.id, _type: "in", _quantity: qty, _note: "Initial stock" }));
       }
     }
     setBusy(false);
-    if (error) return toast.error("Could not save the part.");
+    if (error) { onSaved(); toast.error("Could not save the part or initial stock. Check the list before retrying."); return; }
     toast.success(part ? "Part updated" : "Part added");
     onSaved();
     onClose();
@@ -214,12 +215,12 @@ function MoveDialog({ part, type, onClose, onSaved }: { part: Part; type: MoveTy
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const n = Number(qty);
-    if (!Number.isInteger(n) || n < (type === "adjust" ? 0 : 1)) return toast.error("Enter a valid whole number");
-    if (type === "out" && n > part.quantity) return toast.error(`Only ${part.quantity} in stock`);
+    try { stockAfter(part.quantity, type, n); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Invalid quantity"); return; }
     setBusy(true);
     const { error } = await supabase.rpc("register_part_movement", { _part_id: part.id, _type: type, _quantity: n, _note: note });
     setBusy(false);
-    if (error) return toast.error(error.message.includes("Not enough") ? "Not enough stock" : "Could not save the movement.");
+    if (error) { toast.error(error.message.includes("Not enough") ? "Not enough stock" : "Could not save the movement."); return; }
     toast.success("Stock updated");
     onSaved();
     onClose();
