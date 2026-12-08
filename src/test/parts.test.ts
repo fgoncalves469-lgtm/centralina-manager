@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stockAfter } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, modelsForPartBrand, partVehicle } from "@/lib/parts";
 import { tabsFor } from "@/lib/jobs";
 
 describe("Parts stock", () => {
@@ -14,4 +14,13 @@ describe("Parts stock", () => {
     expect(tabsFor("viewer").some(t => t.to === "/parts")).toBe(false);
     expect(tabsFor("contributor").some(t => t.to === "/parts")).toBe(false);
   });
+});
+
+describe("Parts vehicle choices", () => {
+  it("offers only Peugeot and Citroën", () => expect(PART_VEHICLES.map(v => v.brand)).toEqual(["Peugeot", "Citroën"]));
+  it("limits Peugeot to 106 and 206", () => expect(modelsForPartBrand("Peugeot")).toEqual(["106", "206"]));
+  it("limits Citroën to Saxo and C2", () => expect(modelsForPartBrand("Citroën")).toEqual(["Saxo", "C2"]));
+  it("does not offer models for other brands", () => expect(modelsForPartBrand("Renault")).toEqual([]));
+  it("recognizes existing short models", () => expect(partVehicle("106")).toEqual({ brand: "Peugeot", model: "Peugeot 106" }));
+  it("preserves existing unrecognized model data", () => expect(partVehicle("Legacy model").model).toBe("Legacy model"));
 });

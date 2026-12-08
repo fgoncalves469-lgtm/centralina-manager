@@ -10,8 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { myRoleQuery } from "@/lib/jobs";
-import { stockAfter } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, modelsForPartBrand, partVehicle } from "@/lib/parts";
 
 type Part = Tables<"parts">;
 type MoveType = "in" | "out" | "adjust";
@@ -147,8 +148,10 @@ function PartsPage() {
 }
 
 function PartDialog({ part, parts, onClose, onSaved }: { part: Part | null; parts: Part[]; onClose: () => void; onSaved: () => void }) {
+  const initialVehicle = partVehicle(part?.model ?? null);
+  const [brand, setBrand] = useState(initialVehicle.brand);
   const [f, setF] = useState({
-    name: part?.name ?? "", model: part?.model ?? "", category: part?.category ?? "",
+    name: part?.name ?? "", model: initialVehicle.model, category: part?.category ?? "",
     location: part?.location ?? "", notes: part?.notes ?? "", quantity: "0",
   });
   const [busy, setBusy] = useState(false);
@@ -189,13 +192,23 @@ function PartDialog({ part, parts, onClose, onSaved }: { part: Part | null; part
         <form onSubmit={save} className="space-y-3">
           <div><Label htmlFor="p-name">Name</Label><Input id="p-name" value={f.name} onChange={set("name")} required /></div>
           <div className="grid grid-cols-2 gap-3">
-            <div><Label htmlFor="p-model">Model</Label><Input id="p-model" list="l-model" value={f.model} onChange={set("model")} /></div>
+            <div><Label htmlFor="p-brand">Brand</Label>
+              <Select value={brand} onValueChange={value => { setBrand(value); setF({ ...f, model: "" }); }}>
+                <SelectTrigger id="p-brand"><SelectValue placeholder="Select brand" /></SelectTrigger>
+                <SelectContent>{PART_VEHICLES.map(v => <SelectItem key={v.brand} value={v.brand}>{v.brand}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+            <div><Label htmlFor="p-model">Model</Label>
+              <Select value={brand ? f.model : ""} disabled={!brand} onValueChange={value => setF({ ...f, model: value })}>
+                <SelectTrigger id="p-model"><SelectValue placeholder={f.model || "Select model"} /></SelectTrigger>
+                <SelectContent>{modelsForPartBrand(brand).map(model => <SelectItem key={model} value={`${brand} ${model}`}>{model}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
             <div><Label htmlFor="p-cat">Category</Label><Input id="p-cat" list="l-cat" value={f.category} onChange={set("category")} /></div>
             <div><Label htmlFor="p-loc">Location</Label><Input id="p-loc" list="l-loc" value={f.location} onChange={set("location")} /></div>
             {!part && <div><Label htmlFor="p-qty">Initial quantity</Label><Input id="p-qty" type="number" min={0} step={1} value={f.quantity} onChange={set("quantity")} /></div>}
           </div>
           <div><Label htmlFor="p-notes">Notes</Label><Textarea id="p-notes" value={f.notes} onChange={set("notes")} /></div>
-          <datalist id="l-model">{uniq("model").map((v) => <option key={v} value={v} />)}</datalist>
           <datalist id="l-cat">{uniq("category").map((v) => <option key={v} value={v} />)}</datalist>
           <datalist id="l-loc">{uniq("location").map((v) => <option key={v} value={v} />)}</datalist>
           {part && <p className="text-xs text-muted-foreground">To change the quantity use In, Out or Adjust, so it stays in the history.</p>}

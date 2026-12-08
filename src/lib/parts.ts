@@ -1,5 +1,22 @@
 export type StockMovement = "in" | "out" | "adjust";
 
+export const PART_VEHICLES = [
+  { brand: "Peugeot", models: ["106", "206"] },
+  { brand: "Citroën", models: ["Saxo", "C2"] },
+] as const;
+
+export function partVehicle(model: string | null) {
+  for (const vehicle of PART_VEHICLES) {
+    const found = vehicle.models.find(m => model?.toLowerCase() === m.toLowerCase() || model?.toLowerCase() === `${vehicle.brand} ${m}`.toLowerCase());
+    if (found) return { brand: vehicle.brand, model: `${vehicle.brand} ${found}` };
+  }
+  return { brand: "", model: model ?? "" };
+}
+
+export function modelsForPartBrand(brand: string): readonly string[] {
+  return PART_VEHICLES.find(v => v.brand === brand)?.models ?? [];
+}
+
 export function stockAfter(current: number, type: StockMovement, quantity: number): number {
   if (!Number.isInteger(quantity) || quantity < (type === "adjust" ? 0 : 1)) {
     throw new Error("Enter a valid whole number");
