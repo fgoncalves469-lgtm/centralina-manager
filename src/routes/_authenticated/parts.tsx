@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { myRoleQuery } from "@/lib/jobs";
-import { stockAfter, PART_VEHICLES, modelsForPartBrand, partVehicle } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, PART_CATEGORIES, NO_CATEGORY, categoryOptions, modelsForPartBrand, partVehicle } from "@/lib/parts";
 
 type Part = Tables<"parts">;
 type MoveType = "in" | "out" | "adjust";
@@ -155,7 +155,7 @@ function PartDialog({ part, parts, onClose, onSaved }: { part: Part | null; part
     location: part?.location ?? "", notes: part?.notes ?? "", quantity: "0",
   });
   const [busy, setBusy] = useState(false);
-  const uniq = (k: "model" | "category" | "location") => [...new Set(parts.map((p) => p[k]).filter((v): v is string => !!v))];
+  const uniq = (k: "location") => [...new Set(parts.map((p) => p[k]).filter((v): v is string => !!v))];
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
 
   async function save(e: React.FormEvent) {
@@ -204,12 +204,19 @@ function PartDialog({ part, parts, onClose, onSaved }: { part: Part | null; part
                 <SelectContent>{modelsForPartBrand(brand).map(model => <SelectItem key={model} value={`${brand} ${model}`}>{model}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div><Label htmlFor="p-cat">Category</Label><Input id="p-cat" list="l-cat" value={f.category} onChange={set("category")} /></div>
+            <div><Label htmlFor="p-cat">Category</Label>
+              <Select value={f.category || NO_CATEGORY} onValueChange={value => setF({ ...f, category: value === NO_CATEGORY ? "" : value })}>
+                <SelectTrigger id="p-cat"><SelectValue placeholder="Select category" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={NO_CATEGORY}>No category</SelectItem>
+                  {categoryOptions(f.category || null).map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
             <div><Label htmlFor="p-loc">Location</Label><Input id="p-loc" list="l-loc" value={f.location} onChange={set("location")} /></div>
             {!part && <div><Label htmlFor="p-qty">Initial quantity</Label><Input id="p-qty" type="number" min={0} step={1} value={f.quantity} onChange={set("quantity")} /></div>}
           </div>
           <div><Label htmlFor="p-notes">Notes</Label><Textarea id="p-notes" value={f.notes} onChange={set("notes")} /></div>
-          <datalist id="l-cat">{uniq("category").map((v) => <option key={v} value={v} />)}</datalist>
           <datalist id="l-loc">{uniq("location").map((v) => <option key={v} value={v} />)}</datalist>
           {part && <p className="text-xs text-muted-foreground">To change the quantity use In, Out or Adjust, so it stays in the history.</p>}
           <Button type="submit" disabled={busy} className="w-full">{busy ? "Saving…" : "Save"}</Button>

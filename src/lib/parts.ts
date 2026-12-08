@@ -5,6 +5,29 @@ export const PART_VEHICLES = [
   { brand: "Citroën", models: ["Saxo", "C2"] },
 ] as const;
 
+export const PART_CATEGORIES = [
+  "Sensores",
+  "Alimentação",
+  "Ignição",
+  "Admissão e turbo",
+  "Escape e antipoluição",
+  "Refrigeração",
+  "Transmissão",
+  "Eléctrica",
+  "ECU e electrónica",
+  "Motor",
+  "Consumíveis",
+  "Ferramentas e diagnóstico",
+] as const;
+
+export const NO_CATEGORY = "none";
+
+export function categoryOptions(current: string | null): string[] {
+  const list: string[] = [...PART_CATEGORIES];
+  if (current && !list.some((c) => c.toLowerCase() === current.toLowerCase())) list.push(current);
+  return list;
+}
+
 export function partVehicle(model: string | null) {
   for (const vehicle of PART_VEHICLES) {
     const found = vehicle.models.find(m => model?.toLowerCase() === m.toLowerCase() || model?.toLowerCase() === `${vehicle.brand} ${m}`.toLowerCase());

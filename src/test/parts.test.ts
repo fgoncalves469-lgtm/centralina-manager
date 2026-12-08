@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stockAfter, PART_VEHICLES, modelsForPartBrand, partVehicle } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, PART_CATEGORIES, categoryOptions, modelsForPartBrand, partVehicle } from "@/lib/parts";
 import { tabsFor } from "@/lib/jobs";
 
 describe("Parts stock", () => {
@@ -23,4 +23,11 @@ describe("Parts vehicle choices", () => {
   it("does not offer models for other brands", () => expect(modelsForPartBrand("Renault")).toEqual([]));
   it("recognizes existing short models", () => expect(partVehicle("106")).toEqual({ brand: "Peugeot", model: "Peugeot 106" }));
   it("preserves existing unrecognized model data", () => expect(partVehicle("Legacy model").model).toBe("Legacy model"));
+});
+
+describe("Parts categories", () => {
+  it("offers the fixed workshop categories", () => expect(PART_CATEGORIES).toContain("ECU e electrónica"));
+  it("keeps a category already saved on a part", () => expect(categoryOptions("Sensores")).toContain("Sensores"));
+  it("keeps an older category that is no longer offered", () => expect(categoryOptions("Legenda antiga")).toContain("Legenda antiga"));
+  it("does not duplicate a category saved with different capitalization", () => expect(categoryOptions("sensores").filter(c => c.toLowerCase() === "sensores")).toHaveLength(1));
 });
