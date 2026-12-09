@@ -7,5 +7,7 @@
 - [ ] Apply Apex Bleu identity and simplify client views; preserve English UI.
 - [ ] Verify Admin and Client workflows, direct API/URL restrictions, tests and mobile/desktop views.
 - [x] Parts tab: admin-only standalone stock list and movements; PDF labels deferred.
+- [ ] Parts change history: record create, edit, stock movement and delete events with the responsible user.
+- [ ] Application-wide admin history: reuse job/file audit events and add vehicle, user-role and catalogue changes with the responsible user.
 - [ ] Verify Parts signed-in workflow — test-session approval declined.
 - [ ] Settings menu to manage integrations later.

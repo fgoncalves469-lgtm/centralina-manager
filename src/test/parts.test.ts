@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stockAfter, PART_VEHICLES, PART_CATEGORIES, categoryOptions, categorySuggestions, modelsForPartBrand, partVehicle } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, PART_CATEGORIES, categoryOptions, categorySuggestions, modelsForPartBrand, partVehicle, partHistoryLines, partHistoryTitle } from "@/lib/parts";
 import { tabsFor } from "@/lib/jobs";
 
 describe("Parts stock", () => {
@@ -35,4 +35,17 @@ describe("Parts categories", () => {
   it("keeps a category typed by hand in the form", () => expect(categorySuggestions("Turbos", [])).toContain("Turbos"));
   it("does not repeat an in-use category written with different capitalization", () =>
     expect(categorySuggestions(null, ["sensores"]).filter(c => c.toLowerCase() === "sensores")).toHaveLength(1));
+});
+
+describe("Parts change history", () => {
+  it("shows the old and new values for an edited field", () =>
+    expect(partHistoryLines("updated", { changes: { name: { from: "Old sensor", to: "MAP sensor" } } }))
+      .toEqual(["Name: Old sensor → MAP sensor"]));
+  it("shows when a field was cleared", () =>
+    expect(partHistoryLines("updated", { changes: { location: { from: "Shelf A", to: null } } }))
+      .toEqual(["Location: Shelf A → None"]));
+  it("shows the stock result and the movement note", () =>
+    expect(partHistoryLines("out", { quantity: 2, stock_after: 3, note: "Used on 206" }))
+      .toEqual(["Quantity: 2", "Stock after: 3", "Note: Used on 206"]));
+  it("labels deleted parts without losing their history", () => expect(partHistoryTitle("delete")).toBe("Part deleted"));
 });

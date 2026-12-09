@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedEcuDatabaseRouteImport } from './routes/_authenticated/ecu-database'
+import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedPartsRouteImport } from './routes/_authenticated/parts'
 import { Route as AuthenticatedUtilizadoresRouteImport } from './routes/_authenticated/utilizadores'
 import { Route as AuthenticatedGarageIndexRouteImport } from './routes/_authenticated/garage/index'
@@ -42,6 +43,11 @@ const AuthenticatedEcuDatabaseRoute =
     path: '/ecu-database',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPartsRoute = AuthenticatedPartsRouteImport.update({
   id: '/parts',
   path: '/parts',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/ecu-database': typeof AuthenticatedEcuDatabaseRoute
+  '/history': typeof AuthenticatedHistoryRoute
   '/parts': typeof AuthenticatedPartsRoute
   '/utilizadores': typeof AuthenticatedUtilizadoresRoute
   '/garage/$id': typeof AuthenticatedGarageIdRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/ecu-database': typeof AuthenticatedEcuDatabaseRoute
+  '/history': typeof AuthenticatedHistoryRoute
   '/parts': typeof AuthenticatedPartsRoute
   '/utilizadores': typeof AuthenticatedUtilizadoresRoute
   '/garage/$id': typeof AuthenticatedGarageIdRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/ecu-database': typeof AuthenticatedEcuDatabaseRoute
+  '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/parts': typeof AuthenticatedPartsRoute
   '/_authenticated/utilizadores': typeof AuthenticatedUtilizadoresRoute
   '/_authenticated/garage/$id': typeof AuthenticatedGarageIdRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/ecu-database'
+    | '/history'
     | '/parts'
     | '/utilizadores'
     | '/garage/$id'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/ecu-database'
+    | '/history'
     | '/parts'
     | '/utilizadores'
     | '/garage/$id'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/ecu-database'
+    | '/_authenticated/history'
     | '/_authenticated/parts'
     | '/_authenticated/utilizadores'
     | '/_authenticated/garage/$id'
@@ -206,6 +218,13 @@ declare module '@tanstack/react-router' {
       path: '/ecu-database'
       fullPath: '/ecu-database'
       preLoaderRoute: typeof AuthenticatedEcuDatabaseRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/history': {
+      id: '/_authenticated/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/parts': {
@@ -269,6 +288,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedEcuDatabaseRoute: typeof AuthenticatedEcuDatabaseRoute
+  AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedPartsRoute: typeof AuthenticatedPartsRoute
   AuthenticatedUtilizadoresRoute: typeof AuthenticatedUtilizadoresRoute
   AuthenticatedGarageIdRoute: typeof AuthenticatedGarageIdRoute
@@ -281,6 +301,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEcuDatabaseRoute: AuthenticatedEcuDatabaseRoute,
+  AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedPartsRoute: AuthenticatedPartsRoute,
   AuthenticatedUtilizadoresRoute: AuthenticatedUtilizadoresRoute,
   AuthenticatedGarageIdRoute: AuthenticatedGarageIdRoute,

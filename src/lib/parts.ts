@@ -54,3 +54,56 @@ export function stockAfter(current: number, type: StockMovement, quantity: numbe
   if (type === "out" && quantity > current) throw new Error("Not enough stock");
   return type === "adjust" ? quantity : current + (type === "in" ? quantity : -quantity);
 }
+
+const HISTORY_ACTIONS: Record<string, string> = {
+  created: "Part created",
+  updated: "Details updated",
+  in: "Stock in",
+  out: "Stock out",
+  adjust: "Stock adjusted",
+  delete: "Part deleted",
+};
+
+const HISTORY_FIELDS: Record<string, string> = {
+  name: "Name",
+  model: "Vehicle",
+  category: "Category",
+  location: "Location",
+  notes: "Notes",
+};
+
+export function partHistoryTitle(action: string): string {
+  return HISTORY_ACTIONS[action] ?? "Change recorded";
+}
+
+function historyValue(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "None";
+  return typeof value === "object" ? JSON.stringify(value) : String(value);
+}
+
+/** Turns the database's JSON audit details into concise, readable history lines. */
+export function partHistoryLines(action: string, details: unknown): string[] {
+  if (!details || typeof details !== "object" || Array.isArray(details)) return [];
+  const data = details as Record<string, unknown>;
+  const changes = data["changes"];
+
+  if (action === "updated" && changes && typeof changes === "object" && !Array.isArray(changes)) {
+    return Object.entries(changes as Record<string, unknown>).map(([field, change]) => {
+      const values = change && typeof change === "object" && !Array.isArray(change)
+        ? change as Record<string, unknown>
+        : {};
+      return `${HISTORY_FIELDS[field] ?? field}: ${historyValue(values["from"])} → ${historyValue(values["to"])}`;
+    });
+  }
+
+  const lines: string[] = [];
+  const quantity = data["quantity"];
+  const stock = data["stock_after"];
+  if (action === "created" && quantity !== undefined) lines.push(`Initial quantity: ${historyValue(quantity)}`);
+  if ((action === "in" || action === "out") && quantity !== undefined) lines.push(`Quantity: ${historyValue(quantity)}`);
+  if (action === "adjust" && quantity !== undefined) lines.push(`Counted quantity: ${historyValue(quantity)}`);
+  if (action === "delete" && quantity !== undefined) lines.push(`Previous stock: ${historyValue(quantity)}`);
+  if (["in", "out", "adjust"].includes(action) && stock !== undefined) lines.push(`Stock after: ${historyValue(stock)}`);
+  if (typeof data["note"] === "string" && data["note"]) lines.push(`Note: ${data["note"]}`);
+  return lines;
+}

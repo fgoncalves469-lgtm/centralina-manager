@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { myRoleQuery } from "@/lib/jobs";
-import { stockAfter, PART_VEHICLES, categorySuggestions, modelsForPartBrand, partVehicle } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, categorySuggestions, modelsForPartBrand, partVehicle, partHistoryLines, partHistoryTitle } from "@/lib/parts";
 
 type Part = Tables<"parts">;
 type MoveType = "in" | "out" | "adjust";
@@ -30,11 +30,11 @@ const partsQuery = () =>
     },
   });
 
-const movementsQuery = (partId: string | null) =>
+const historyQuery = (partId: string | null) =>
   queryOptions({
-    queryKey: ["part-movements", partId],
+    queryKey: ["part-history", partId],
     queryFn: async () => {
-      let q = supabase.from("part_movements").select("*").order("created_at", { ascending: false }).limit(100);
+      let q = supabase.from("part_history").select("*").order("created_at", { ascending: false }).limit(200);
       if (partId) q = q.eq("part_id", partId);
       const { data, error } = await q;
       if (error) throw error;
@@ -62,8 +62,6 @@ export const Route = createFileRoute("/_authenticated/parts")({
 });
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString() : "—");
-const TYPE_LABEL: Record<string, string> = { in: "In", out: "Out", adjust: "Adjust", delete: "Deleted" };
-
 function PartsPage() {
   const { data: parts } = useSuspenseQuery(partsQuery());
   const qc = useQueryClient();
@@ -80,11 +78,11 @@ function PartsPage() {
   const empty = parts.filter((p) => p.quantity === 0).length;
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["parts"] });
-    qc.invalidateQueries({ queryKey: ["part-movements"] });
+    qc.invalidateQueries({ queryKey: ["part-history"] });
   };
 
   async function remove(p: Part) {
-    if (!confirm(`Delete "${p.name}"? The movement history is kept.`)) return;
+    if (!confirm(`Delete "${p.name}"? The change history is kept.`)) return;
     const { error } = await supabase.from("parts").delete().eq("id", p.id);
     if (error) { toast.error("Could not delete the part."); return; }
     toast.success("Part deleted");
@@ -259,24 +257,29 @@ function MoveDialog({ part, type, onClose, onSaved }: { part: Part; type: MoveTy
 }
 
 function HistoryDialog({ part, onClose }: { part: Part | null; onClose: () => void }) {
-  const { data, isLoading } = useQuery(movementsQuery(part?.id ?? null));
+  const { data, isLoading } = useQuery(historyQuery(part?.id ?? null));
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto">
-        <DialogHeader><DialogTitle>{part ? `History — ${part.name}` : "Stock history"}</DialogTitle></DialogHeader>
+      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader><DialogTitle>{part ? `History — ${part.name}` : "Change history"}</DialogTitle></DialogHeader>
         {isLoading ? <p className="text-sm text-muted-foreground">Loading…</p> : !data?.length ? (
-          <p className="text-sm text-muted-foreground">No movements yet.</p>
+          <p className="text-sm text-muted-foreground">No changes recorded yet.</p>
         ) : (
           <ul className="divide-y text-sm">
-            {data.map((m) => (
-              <li key={m.id} className="py-2">
-                <div className="flex justify-between gap-2">
-                  <span className="font-semibold">{TYPE_LABEL[m.type]} {m.type === "adjust" ? `→ ${m.quantity}` : m.type === "delete" ? "" : m.quantity}{!part && ` · ${m.part_name}`}</span>
-                  <span className="shrink-0 text-muted-foreground">stock {m.stock_after}</span>
-                </div>
-                <p className="text-xs text-muted-foreground">{new Date(m.created_at).toLocaleString()} · {m.user_email ?? "—"}{m.note && ` · ${m.note}`}</p>
-              </li>
-            ))}
+            {data.map((entry) => {
+              const lines = partHistoryLines(entry.action, entry.details);
+              return (
+                <li key={entry.id} className="space-y-1 py-3">
+                  <p className="font-semibold">{partHistoryTitle(entry.action)}{!part && ` · ${entry.part_name}`}</p>
+                  {lines.length > 0 && (
+                    <ul className="space-y-0.5 text-xs text-muted-foreground">
+                      {lines.map((line) => <li key={line} className="break-words">{line}</li>)}
+                    </ul>
+                  )}
+                  <p className="text-xs text-muted-foreground">{new Date(entry.created_at).toLocaleString()} · {entry.actor_email ?? "Unknown user"}</p>
+                </li>
+              );
+            })}
           </ul>
         )}
       </DialogContent>

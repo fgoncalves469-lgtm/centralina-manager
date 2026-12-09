@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_history: {
+        Row: {
+          action: string
+          actor_email: string | null
+          actor_id: string | null
+          area: string
+          created_at: string
+          details: NonNullable<Json>
+          entity_id: string | null
+          entity_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_email?: string | null
+          actor_id?: string | null
+          area: string
+          created_at?: string
+          details?: NonNullable<Json>
+          entity_id?: string | null
+          entity_name: string
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_email?: string | null
+          actor_id?: string | null
+          area?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          entity_id?: string | null
+          entity_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
       cars: {
         Row: {
           brand: string
@@ -77,6 +114,7 @@ export type Database = {
       }
       file_history: {
         Row: {
+          actor_email: string | null
           actor_id: string | null
           created_at: string
           details: NonNullable<Json>
@@ -85,6 +123,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          actor_email?: string | null
           actor_id?: string | null
           created_at?: string
           details: NonNullable<Json>
@@ -92,6 +131,7 @@ export type Database = {
           id?: string
         }
         Update: {
+          actor_email?: string | null
           actor_id?: string | null
           created_at?: string
           details?: NonNullable<Json>
@@ -242,6 +282,7 @@ export type Database = {
       }
       job_history: {
         Row: {
+          actor_email: string | null
           actor_id: string | null
           created_at: string
           details: NonNullable<Json>
@@ -251,6 +292,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          actor_email?: string | null
           actor_id?: string | null
           created_at?: string
           details?: NonNullable<Json>
@@ -259,6 +301,7 @@ export type Database = {
           job_id: string
         }
         Update: {
+          actor_email?: string | null
           actor_id?: string | null
           created_at?: string
           details?: NonNullable<Json>
@@ -441,6 +484,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      part_history: {
+        Row: {
+          action: string
+          actor_email: string | null
+          actor_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          part_id: string | null
+          part_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          part_id?: string | null
+          part_name: string
+        }
+        Update: {
+          action?: string
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          part_id?: string | null
+          part_name?: string
+        }
+        Relationships: []
       }
       part_movements: {
         Row: {

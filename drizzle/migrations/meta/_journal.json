@@ -57,6 +57,20 @@
       "when": 1796638166784,
       "tag": "0007_parts_stock",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796810395532,
+      "tag": "0008_add_parts_change_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796810537729,
+      "tag": "0009_add_application_change_history",
+      "breakpoints": true
     }
   ]
 }
