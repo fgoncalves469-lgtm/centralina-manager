@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stockAfter, PART_VEHICLES, PART_CATEGORIES, categoryOptions, modelsForPartBrand, partVehicle } from "@/lib/parts";
+import { stockAfter, PART_VEHICLES, PART_CATEGORIES, categoryOptions, categorySuggestions, modelsForPartBrand, partVehicle } from "@/lib/parts";
 import { tabsFor } from "@/lib/jobs";
 
 describe("Parts stock", () => {
@@ -30,4 +30,9 @@ describe("Parts categories", () => {
   it("keeps a category already saved on a part", () => expect(categoryOptions("Sensores")).toContain("Sensores"));
   it("keeps an older category that is no longer offered", () => expect(categoryOptions("Legenda antiga")).toContain("Legenda antiga"));
   it("does not duplicate a category saved with different capitalization", () => expect(categoryOptions("sensores").filter(c => c.toLowerCase() === "sensores")).toHaveLength(1));
+  it("offers the fixed list first and still the categories already in use", () =>
+    expect(categorySuggestions(null, ["Sensores", "Glow plugs"])).toEqual([...PART_CATEGORIES, "Glow plugs"]));
+  it("keeps a category typed by hand in the form", () => expect(categorySuggestions("Turbos", [])).toContain("Turbos"));
+  it("does not repeat an in-use category written with different capitalization", () =>
+    expect(categorySuggestions(null, ["sensores"]).filter(c => c.toLowerCase() === "sensores")).toHaveLength(1));
 });

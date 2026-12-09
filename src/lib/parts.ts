@@ -20,11 +20,18 @@ export const PART_CATEGORIES = [
   "Ferramentas e diagnóstico",
 ] as const;
 
-export const NO_CATEGORY = "none";
-
 export function categoryOptions(current: string | null): string[] {
   const list: string[] = [...PART_CATEGORIES];
   if (current && !list.some((c) => c.toLowerCase() === current.toLowerCase())) list.push(current);
+  return list;
+}
+
+/** Fixed categories first, then any category already used on a part, so nothing is lost. */
+export function categorySuggestions(current: string | null, existing: (string | null)[]): string[] {
+  const list = categoryOptions(current);
+  for (const value of existing) {
+    if (value && !list.some((c) => c.toLowerCase() === value.toLowerCase())) list.push(value);
+  }
   return list;
 }
 
