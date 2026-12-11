@@ -71,6 +71,13 @@
       "when": 1796810537729,
       "tag": "0009_add_application_change_history",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796981876520,
+      "tag": "0010_restrict_role_lookup_functions",
+      "breakpoints": true
     }
   ]
 }
